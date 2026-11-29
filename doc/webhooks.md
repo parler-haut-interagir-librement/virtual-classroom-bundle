@@ -1,7 +1,8 @@
 # Webhooks
 
 The servers call the application back at addresses of the bundle, each carrying a **proof**: the HMAC-SHA-256 of its
-provider, its room and its channel under `webhook_secret`, 32 characters of base64url.
+provider, its room and its channel under a key derived from `webhook_secret` by HKDF-SHA256 for that usage alone
+(`WebhookSigner::USAGE`), 32 characters of base64url.
 
 | Route | Path | Methods | Use |
 |---|---|---|---|
@@ -16,8 +17,9 @@ address of an account, to set in the console of the provider.
 ## What happens
 
 `WebhookController` checks the proof — a wrong one is a 404, as an address that does not exist —, refuses a body over
-1 MiB with a 413, then hands the notification to the provider, which checks its own signature and reads its events.
-`Classrooms::receive()` applies them:
+1 MiB with a 413, read to one byte past it and no further with or without a `Content-Length`, then hands the
+notification to the provider, which checks its own signature and reads its events. `Classrooms::receive()` applies
+them:
 
 - the events of a room other than the address's are refused, as a forged notification;
 - the events of a room the application does not know, or of a room on another provider, are ignored;

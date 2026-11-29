@@ -4,6 +4,13 @@ All notable changes to `phil/virtual-classroom-bundle` will be documented in thi
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-11-29
+
+### Security
+
+- `WebhookController` checked its ceiling of 1 MiB after reading the whole body when no `Content-Length` was sent. It
+  reads the stream to one byte past the ceiling and no further, and answers `413` beyond it.
+
 ## 0.1.1-alpha - 2026-11-24
 
 ### Changed
@@ -19,6 +26,10 @@ Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) princi
   comment on where to find the secret of the server, and the service of a BigBlueButton or self-hosted Jitsi server
   refuses a secret that begins with `change-me` or `changeme` when it is built
   (`Infrastructure\DependencyInjection\ServerSecret`).
+- The proofs of the webhook addresses were the HMAC under `webhook_secret` itself, `%kernel.secret%` by default,
+  which other bundles keyed their own hashes with. `WebhookSigner` derives its key by HKDF-SHA256 under
+  `phil_virtual_classroom.webhook_address` (`WebhookSigner::USAGE`). An address given to a server before the update is
+  refused as an unknown one.
 
 ## 0.1.0-alpha - 2026-11-20
 
