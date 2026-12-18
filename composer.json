@@ -28,7 +28,7 @@
         "ext-sodium": "*",
         "doctrine/dbal": "^4.6",
         "phil/safe-http": "^0.5.1@dev",
-        "phil/url": "^0.2@dev",
+        "phil/url": "^0.2@dev || ^0.3@dev",
         "phil/virtual-classroom": "^0.1.2@dev",
         "psr/clock": "^1.0",
         "psr/container": "^2.0",
@@ -60,6 +60,9 @@
         "symfony/security-http": "^8.2.2",
         "symfony/twig-bundle": "^8.2",
         "symfony/yaml": "^8.2"
+    },
+    "conflict": {
+        "symfony/security-core": "<8.2.2"
     },
     "suggest": {
         "doctrine/orm": "To add the tables to the schema the ORM generates, for doctrine:migrations:diff",
