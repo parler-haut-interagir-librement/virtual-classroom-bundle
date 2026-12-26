@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=80a573498184cd65725f487565b1774ac49f765e5f35f199619a307881c8dbcc -->
+<!-- phil-dev source-sha256=510f6ddd0bc9f043f65d59641fa637e328c57a5d0fc310ab658a71a513d475e1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,23 @@
 Tous les changements notables de `phil/virtual-classroom-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.8-alpha - 2026-12-26
+
+### Modifié
+
+- La documentation demande BigBlueButton 3.0.41 ou 4.0.3 au moins, qui corrigent une fuite de présentations entre
+  salles, et dit que ces versions n'envoient plus l'assiduité ni les enregistrements prêts à une adresse interne.
+- Les dépendances de développement prennent `phil/courses-bundle` 0.9, la version mineure qu'ouvre sa branche
+  principale, et aucune plus ancienne.
+- Accepte `phil/safe-http` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.1.
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+
+### Sécurité
+
+- Refuse `phil/courses-bundle` avant la 0.9.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.1.7-alpha - 2026-12-18
 

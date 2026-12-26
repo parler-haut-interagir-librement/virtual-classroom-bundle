@@ -6,6 +6,23 @@ All notable changes to `phil/virtual-classroom-bundle` will be documented in thi
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.8-alpha - 2026-12-26
+
+### Changed
+
+- The documentation asks for BigBlueButton 3.0.41 or 4.0.3 at least, which fix a leak of presentations between rooms,
+  and says that those versions no longer send the attendance nor the recordings ready to an internal address.
+- The development requirements take `phil/courses-bundle` 0.9, the minor version its main branch opens, and no earlier
+  one.
+- Accepts `phil/safe-http` 0.6, the minor version its main branch opens, as well as 0.5.1.
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+
+### Security
+
+- Refuses `phil/courses-bundle` before 0.9.0-alpha, its latest security release, when installed; earlier versions are no
+  longer accepted.
+
 ## 0.1.7-alpha - 2026-12-18
 
 ### Changed
