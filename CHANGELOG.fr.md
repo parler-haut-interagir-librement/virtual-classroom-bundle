@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=510f6ddd0bc9f043f65d59641fa637e328c57a5d0fc310ab658a71a513d475e1 -->
+<!-- phil-dev source-sha256=4c54965878484cb76b4ef9b6b752163286376dcf2e84ca788f893e6f47ada0c1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/virtual-classroom-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.9-alpha - 2026-12-29
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/courses-bundle` 0.10, la version mineure qu'ouvre sa branche
+  principale, et aucune plus ancienne.
+
+### Sécurité
+
+- Refuse `phil/courses-bundle` avant la 0.10 : sur MySQL et MariaDB, ces versions prenaient l'un pour l'autre deux
+  apprenants dont les identifiants diffèrent par la casse. Exécutez sa migration sur MySQL et MariaDB.
 
 ## 0.1.8-alpha - 2026-12-26
 
