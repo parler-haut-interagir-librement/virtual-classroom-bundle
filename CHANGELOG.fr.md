@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=4c54965878484cb76b4ef9b6b752163286376dcf2e84ca788f893e6f47ada0c1 -->
+<!-- phil-dev source-sha256=7d718f0ab9666f40fba8471a7a61a2131ff41741251f86b5b880139d5f07838c -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/virtual-classroom-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.10-alpha - 2027-01-01
+
+### Modifié
+
+- Les exigences de développement prennent `phil/courses-bundle` 0.11, la version mineure qu'ouvre sa branche principale,
+  et aucune plus ancienne.
+
+### Sécurité
+
+- Refuse `phil/courses-bundle` avant la 0.11 : l'effacement d'une personne laissait ses inscriptions, sa progression et
+  ses demandes de seconde chance. Exécutez sa migration, puis refaites les effacements.
 
 ## 0.1.9-alpha - 2026-12-29
 
